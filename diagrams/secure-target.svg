@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'JetBrains Mono','Courier New',monospace">
+  <rect width="960" height="620" fill="#0c0f0c"/>
+  <text x="40" y="48" fill="#00f48e" font-size="20" font-weight="bold">TARGET STATE — HARDENED ARCHITECTURE</text>
+  <text x="40" y="72" fill="#777" font-size="12">defence in depth · least privilege · everything logged</text>
+
+  <!-- internet -->
+  <rect x="40" y="110" width="160" height="60" fill="none" stroke="#888" stroke-width="1.5"/>
+  <text x="120" y="146" fill="#ccc" font-size="14" text-anchor="middle">INTERNET</text>
+
+  <line x1="200" y1="140" x2="270" y2="140" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="235" y="128" fill="#00f48e" font-size="10" text-anchor="middle">:443 only</text>
+
+  <!-- WAF/ALB -->
+  <rect x="270" y="105" width="180" height="70" fill="#10251a" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="360" y="133" fill="#eee" font-size="13" text-anchor="middle" font-weight="bold">WAF + LOAD BALANCER</text>
+  <text x="360" y="153" fill="#00f48e" font-size="10" text-anchor="middle">TLS 1.3 · rate limiting · ruleset</text>
+
+  <!-- VPC -->
+  <rect x="270" y="200" width="650" height="330" fill="none" stroke="#00f48e" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="290" y="226" fill="#00f48e" font-size="11">VPC — segmented subnets</text>
+
+  <!-- app subnet -->
+  <rect x="295" y="245" width="290" height="110" fill="#10251a" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="440" y="272" fill="#eee" font-size="12" text-anchor="middle" font-weight="bold">PRIVATE SUBNET — APP TIER</text>
+  <text x="440" y="292" fill="#ccc" font-size="11" text-anchor="middle">portal instances · no public IP</text>
+  <text x="440" y="312" fill="#00f48e" font-size="10" text-anchor="middle">inbound only from load balancer</text>
+  <text x="440" y="332" fill="#ccc" font-size="10" text-anchor="middle">IMDSv2 · patched via pipeline</text>
+
+  <!-- data subnet -->
+  <rect x="610" y="245" width="290" height="110" fill="#10251a" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="755" y="272" fill="#eee" font-size="12" text-anchor="middle" font-weight="bold">PRIVATE SUBNET — DATA</text>
+  <text x="755" y="292" fill="#ccc" font-size="11" text-anchor="middle">database · no public IP</text>
+  <text x="755" y="312" fill="#00f48e" font-size="10" text-anchor="middle">inbound only from app tier</text>
+  <text x="755" y="332" fill="#ccc" font-size="10" text-anchor="middle">encrypted at rest (KMS)</text>
+
+  <line x1="585" y1="300" x2="610" y2="300" stroke="#00f48e" stroke-width="1.5"/>
+  <line x1="360" y1="175" x2="360" y2="215" stroke="#00f48e" stroke-width="1.5"/>
+  <line x1="360" y1="215" x2="440" y2="245" stroke="#00f48e" stroke-width="1.5"/>
+
+  <!-- storage -->
+  <rect x="295" y="385" width="290" height="110" fill="#10251a" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="440" y="412" fill="#eee" font-size="12" text-anchor="middle" font-weight="bold">STORAGE — PRIVATE BUCKET</text>
+  <text x="440" y="432" fill="#00f48e" font-size="10" text-anchor="middle">public access blocked at account level</text>
+  <text x="440" y="452" fill="#ccc" font-size="10" text-anchor="middle">SSE-KMS encryption · versioning</text>
+  <text x="440" y="472" fill="#ccc" font-size="10" text-anchor="middle">access via signed URLs / app role only</text>
+
+  <!-- iam -->
+  <rect x="610" y="385" width="290" height="110" fill="#10251a" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="755" y="412" fill="#eee" font-size="12" text-anchor="middle" font-weight="bold">IAM — IDENTITY LAYER</text>
+  <text x="755" y="432" fill="#00f48e" font-size="10" text-anchor="middle">individual accounts · MFA enforced</text>
+  <text x="755" y="452" fill="#ccc" font-size="10" text-anchor="middle">least-privilege roles, no shared login</text>
+  <text x="755" y="472" fill="#ccc" font-size="10" text-anchor="middle">admin via SSM Session Manager (no :22)</text>
+
+  <!-- logging -->
+  <rect x="40" y="245" width="180" height="250" fill="#10251a" stroke="#00f48e" stroke-width="1.5"/>
+  <text x="130" y="272" fill="#eee" font-size="12" text-anchor="middle" font-weight="bold">LOGGING &amp; SIEM</text>
+  <text x="130" y="296" fill="#ccc" font-size="10" text-anchor="middle">audit trail (all API calls)</text>
+  <text x="130" y="316" fill="#ccc" font-size="10" text-anchor="middle">flow logs · bucket logs</text>
+  <text x="130" y="336" fill="#ccc" font-size="10" text-anchor="middle">alerts on:</text>
+  <text x="130" y="356" fill="#00f48e" font-size="10" text-anchor="middle">public-bucket change</text>
+  <text x="130" y="376" fill="#00f48e" font-size="10" text-anchor="middle">root / admin usage</text>
+  <text x="130" y="396" fill="#00f48e" font-size="10" text-anchor="middle">failed auth spikes</text>
+  <text x="130" y="436" fill="#ccc" font-size="10" text-anchor="middle">→ feeds SOC monitoring</text>
+
+  <line x1="220" y1="370" x2="295" y2="370" stroke="#00f48e" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <text x="40" y="585" fill="#00f48e" font-size="12">✓ Every layer denies by default · every action attributable to a named identity · every event logged and alerted</text>
+</svg>
