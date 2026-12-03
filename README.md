@@ -6,6 +6,10 @@
 >
 > **Task:** assess the risks, design a safer cloud architecture, and explain the provider's and the customer's security responsibilities.
 
+## Scope, Method & Limitations
+
+This is an architecture case study based solely on the scenario above, not an assessment of a live FinTrust environment. The method is scenario review → risk identification and prioritisation → target-architecture design → shared-responsibility mapping → control verification planning. The two SVG diagrams are the published design artefacts. No cloud deployment, configuration review, scan, exploit test, or implemented remediation is claimed. Any future validation must occur in an authorised lab or owned cloud account; third-party infrastructure is out of scope.
+
 ---
 
 ## 1. Executive Summary
@@ -89,7 +93,7 @@ Every fix ships with a test that proves it:
 | Logging & alerting | Trigger a test event (e.g. simulated public-bucket policy change) | Alert fires and is visible in the central log store within minutes |
 | Patching | Run a vulnerability scan post-hardening | No critical/high findings unacknowledged |
 
-Re-test after every infrastructure change; full re-assessment quarterly.
+These are proposed tests, not recorded results. Re-test after every infrastructure change; full re-assessment quarterly.
 
 ---
 
